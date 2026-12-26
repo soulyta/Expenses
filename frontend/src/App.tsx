@@ -12,6 +12,8 @@ import {
 } from '@ant-design/icons';
 import { Button, ConfigProvider, Layout, Menu, Segmented, Select, Space, Switch, Typography, theme } from 'antd';
 import { downloadExcelExport } from './api/client';
+import { FireworksOverlay } from './components/FireworksOverlay';
+import { SnowOverlay } from './components/SnowOverlay';
 import { Lang, translations } from './i18n/translations';
 import { BorrowingPage } from './pages/BorrowingPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -35,6 +37,8 @@ export const App: React.FC = () => {
   const [lang, setLang] = useState<Lang>(() => {
     return localStorage.getItem('moneyflow_lang') === 'km' ? 'km' : 'en';
   });
+  const [fireworksOn, setFireworksOn] = useState<boolean>(true);
+  const [snowOn, setSnowOn] = useState<boolean>(true);
 
   useEffect(() => {
     localStorage.setItem('moneyflow_theme', darkMode ? 'dark' : 'light');
@@ -83,6 +87,8 @@ export const App: React.FC = () => {
         },
       }}
     >
+      <FireworksOverlay active={activeKey === 'dashboard' && month === 1 && fireworksOn} />
+      <SnowOverlay active={activeKey === 'dashboard' && month === 12 && snowOn} />
       <Layout style={{ minHeight: '100vh' }}>
         <Sider
           collapsible
@@ -159,6 +165,24 @@ export const App: React.FC = () => {
               <Text type="secondary" style={{ fontSize: 12 }}>
                 {t.exchange_rate_note}
               </Text>
+              {month === 12 && (
+                <Button
+                  type={snowOn ? 'primary' : 'default'}
+                  onClick={() => setSnowOn((prev) => !prev)}
+                  style={
+                    snowOn
+                      ? {
+                          background: 'linear-gradient(135deg, #0ea5e9, #38bdf8)',
+                          borderColor: 'transparent',
+                          fontWeight: 600,
+                        }
+                      : undefined
+                  }
+                  title={snowOn ? 'Turn off Snow' : 'Turn on Snow'}
+                >
+                  ❄️ {snowOn ? 'ON' : 'OFF'}
+                </Button>
+              )}
             </Space>
 
             <Space wrap>
@@ -203,6 +227,42 @@ export const App: React.FC = () => {
               >
                 {t.download_xlsx}
               </Button>
+              {month === 1 && (
+                <Button
+                  type={fireworksOn ? 'primary' : 'default'}
+                  onClick={() => setFireworksOn((prev) => !prev)}
+                  style={
+                    fireworksOn
+                      ? {
+                          background: 'linear-gradient(135deg, #f43f5e, #f59e0b)',
+                          borderColor: 'transparent',
+                          fontWeight: 600,
+                        }
+                      : undefined
+                  }
+                  title={fireworksOn ? 'Turn off Fireworks' : 'Turn on Fireworks'}
+                >
+                  🎆 {fireworksOn ? 'ON' : 'OFF'}
+                </Button>
+              )}
+              {month === 12 && (
+                <Button
+                  type={snowOn ? 'primary' : 'default'}
+                  onClick={() => setSnowOn((prev) => !prev)}
+                  style={
+                    snowOn
+                      ? {
+                          background: 'linear-gradient(135deg, #0ea5e9, #38bdf8)',
+                          borderColor: 'transparent',
+                          fontWeight: 600,
+                        }
+                      : undefined
+                  }
+                  title={snowOn ? 'Turn off Snow' : 'Turn on Snow'}
+                >
+                  ❄️ {snowOn ? 'ON' : 'OFF'}
+                </Button>
+              )}
             </Space>
           </Header>
 

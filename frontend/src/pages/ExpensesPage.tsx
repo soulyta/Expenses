@@ -363,12 +363,13 @@ export const ExpensesPage: React.FC<Props> = ({ year, month, lang, onMonthChange
 
       {/* Multi-Category Daily Add Modal */}
       <Modal
-        title="Add Daily Expenses (All Categories in One Day)"
+        title={t.modal_add_daily}
         open={bulkModalOpen}
         onOk={handleBulkSave}
         confirmLoading={savingBulk}
         onCancel={() => setBulkModalOpen(false)}
-        okText={`Save All (${bulkSummary.filledCount})`}
+        okText={`${t.btn_save_all} (${bulkSummary.filledCount})`}
+        cancelText={t.btn_cancel}
         width={760}
       >
         <Space direction="vertical" size={14} style={{ width: '100%' }}>
@@ -473,7 +474,7 @@ export const ExpensesPage: React.FC<Props> = ({ year, month, lang, onMonthChange
             }}
           >
             <Text strong>
-              Day Total ({bulkSummary.filledCount} categories):
+              {t.day_total} ({bulkSummary.filledCount} {t.categories_count}):
             </Text>
             <Space size={16}>
               <Text strong style={{ color: '#4f46e5' }}>
@@ -489,7 +490,7 @@ export const ExpensesPage: React.FC<Props> = ({ year, month, lang, onMonthChange
 
       {/* Import Excel Modal */}
       <Modal
-        title="📥 Import Expenses from Excel (.xlsx)"
+        title={t.modal_import_excel}
         open={importModalOpen}
         onOk={handleImportExcel}
         confirmLoading={importing}
@@ -497,7 +498,8 @@ export const ExpensesPage: React.FC<Props> = ({ year, month, lang, onMonthChange
           setImportModalOpen(false);
           setImportFile(null);
         }}
-        okText="Import Now"
+        okText={t.import_now}
+        cancelText={t.btn_cancel}
         width={540}
       >
         <Space direction="vertical" size={14} style={{ width: '100%' }}>
@@ -550,11 +552,12 @@ export const ExpensesPage: React.FC<Props> = ({ year, month, lang, onMonthChange
 
       {/* Single-Row Edit Modal */}
       <Modal
-        title="Edit Expense"
+        title={t.modal_edit_expense}
         open={editModalOpen}
         onOk={handleEditSave}
         onCancel={() => setEditModalOpen(false)}
-        okText="Save"
+        okText={t.btn_save}
+        cancelText={t.btn_cancel}
       >
         <Form form={form} layout="vertical">
           <Form.Item name="date" label="Date" rules={[{ required: true }]}>

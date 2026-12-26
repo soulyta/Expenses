@@ -191,7 +191,7 @@ export const DashboardPage: React.FC<Props> = ({ year, month, lang, onMonthChang
         <Row align="middle" justify="space-between" gutter={[16, 16]}>
           <Col xs={24} md={14}>
             <Tag color="geekblue" style={{ marginBottom: 8, borderRadius: 999 }}>
-              ✨ {yearLabel} {t.hero_badge} 💫
+              ✨ {yearLabel} {t.hero_badge} {month === 1 ? '🎆' : month === 12 ? '❄️' : '💫'}
             </Tag>
             <Title level={3} style={{ color: '#fff', margin: 0 }}>
               👋 {formatT(t.hero_title, { month: monthLabel, year: yearLabel })} 💰

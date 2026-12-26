@@ -111,31 +111,33 @@ export const SalaryPage: React.FC<{ year: number; lang: Lang }> = ({ year, lang 
       key: 'month',
       render: (m: number) => t.months[m - 1] ?? m,
     },
-    { title: 'Pay Date', dataIndex: 'pay_date', key: 'pay_date' },
-    { title: 'Source', dataIndex: 'source', key: 'source', render: (s: string) => <Tag color="blue">{s}</Tag> },
+    { title: t.col_pay_date, dataIndex: 'pay_date', key: 'pay_date' },
+    { title: t.col_source, dataIndex: 'source', key: 'source', render: (s: string) => <Tag color="blue">{s}</Tag> },
     {
-      title: 'Amount (USD)',
+      title: t.col_amount_usd,
       dataIndex: 'amount_usd',
       key: 'amount_usd',
       render: (v: number) => <span style={{ color: '#059669', fontWeight: 700 }}>{formatUsd(v)}</span>,
     },
     {
-      title: 'Amount (KHR)',
+      title: t.col_amount_khr,
       dataIndex: 'amount_khr',
       key: 'amount_khr',
       render: (v: number) => formatKhr(v),
     },
     {
-      title: 'Status',
+      title: t.col_status,
       dataIndex: 'status',
       key: 'status',
       render: (st: string) => (
-        <Tag color={st === 'received' ? 'green' : 'gold'}>{st.toUpperCase()}</Tag>
+        <Tag color={st === 'received' ? 'green' : 'gold'}>
+          {st === 'received' ? t.status_received : t.status_pending}
+        </Tag>
       ),
     },
-    { title: 'Note', dataIndex: 'note', key: 'note' },
+    { title: t.col_note, dataIndex: 'note', key: 'note' },
     {
-      title: 'Actions',
+      title: t.col_actions,
       key: 'actions',
       render: (_: unknown, record: SalaryItem) => (
         <Space>
@@ -207,10 +209,12 @@ export const SalaryPage: React.FC<{ year: number; lang: Lang }> = ({ year, lang 
       </Card>
 
       <Modal
-        title={editing ? 'Edit Salary' : 'Add Salary / Income'}
+        title={editing ? t.modal_edit_salary : t.modal_add_salary}
         open={modalOpen}
         onOk={handleSave}
         onCancel={() => setModalOpen(false)}
+        okText={t.btn_save}
+        cancelText={t.btn_cancel}
       >
         <Form form={form} layout="vertical">
           <Row gutter={12}>

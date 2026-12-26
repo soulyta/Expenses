@@ -106,6 +106,7 @@ export interface SavingItem {
   amount_khr: number;
   goal_name?: string | null;
   note?: string | null;
+  created_at?: string;
 }
 
 export interface SavingBucketSummary {

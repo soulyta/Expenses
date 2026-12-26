@@ -68,34 +68,34 @@ export const BorrowingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
   };
 
   const columns = [
-    { title: 'Name', dataIndex: 'person_name', key: 'person_name', render: (n: string) => <strong>{n}</strong> },
-    { title: 'Date', dataIndex: 'date', key: 'date' },
+    { title: t.col_name, dataIndex: 'person_name', key: 'person_name', render: (n: string) => <strong>{n}</strong> },
+    { title: t.col_date, dataIndex: 'date', key: 'date' },
     {
-      title: 'Direction',
+      title: t.col_direction,
       dataIndex: 'direction',
       key: 'direction',
       render: (d: string) => (
         <Tag color={d === 'lent' ? 'cyan' : 'orange'}>
-          {d === 'lent' ? 'Person owes me' : 'I owe them'}
+          {d === 'lent' ? t.lent_label : t.borrowed_label}
         </Tag>
       ),
     },
-    { title: 'Amount (KHR)', dataIndex: 'amount_khr', key: 'amount_khr', render: (v: number) => formatKhr(v) },
-    { title: 'Amount (USD)', dataIndex: 'amount_usd', key: 'amount_usd', render: (v: number) => formatUsd(v) },
+    { title: t.col_amount_khr, dataIndex: 'amount_khr', key: 'amount_khr', render: (v: number) => formatKhr(v) },
+    { title: t.col_amount_usd, dataIndex: 'amount_usd', key: 'amount_usd', render: (v: number) => formatUsd(v) },
     {
-      title: 'Status',
+      title: t.col_status,
       dataIndex: 'is_settled',
       key: 'is_settled',
-      render: (s: boolean) => <Tag color={s ? 'green' : 'red'}>{s ? 'SETTLED' : 'OPEN'}</Tag>,
+      render: (s: boolean) => <Tag color={s ? 'green' : 'red'}>{s ? t.status_settled : t.status_open}</Tag>,
     },
-    { title: 'Note', dataIndex: 'note', key: 'note' },
+    { title: t.col_note, dataIndex: 'note', key: 'note' },
     {
-      title: 'Actions',
+      title: t.col_actions,
       key: 'actions',
       render: (_: unknown, record: BorrowingItem) => (
         <Space>
           <Button size="small" icon={<CheckOutlined />} onClick={() => toggleSettled(record)}>
-            {record.is_settled ? 'Reopen' : 'Settle'}
+            {record.is_settled ? t.btn_reopen : t.btn_settle}
           </Button>
           <Popconfirm title="Delete?" onConfirm={() => handleDelete(record.id)}>
             <Button type="text" danger icon={<DeleteOutlined />} />
@@ -132,7 +132,7 @@ export const BorrowingPage: React.FC<{ lang: Lang }> = ({ lang }) => {
         <Table rowKey="id" loading={loading} dataSource={items} columns={columns} pagination={false} scroll={{ x: 'max-content' }} />
       </Card>
 
-      <Modal title="Add Borrow / Lend Record" open={modalOpen} onOk={handleCreate} onCancel={() => setModalOpen(false)}>
+      <Modal title={t.modal_add_borrowing} open={modalOpen} onOk={handleCreate} onCancel={() => setModalOpen(false)} okText={t.btn_save} cancelText={t.btn_cancel}>
         <Form form={form} layout="vertical">
           <Form.Item name="person_name" label="Person Name" rules={[{ required: true }]}>
             <Input />

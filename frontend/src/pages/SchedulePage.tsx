@@ -122,7 +122,7 @@ export const SchedulePage: React.FC<{ year: number; month: number; lang: Lang }>
 
   const columns = [
     {
-      title: 'Day',
+      title: t.col_day,
       dataIndex: 'due_day',
       key: 'due_day',
       width: 82,
@@ -133,12 +133,12 @@ export const SchedulePage: React.FC<{ year: number; month: number; lang: Lang }>
       ),
     },
     {
-      title: 'Schedule',
+      title: t.col_schedule,
       dataIndex: 'title',
       key: 'title',
-      render: (t: string, r: ScheduleItem) => (
+      render: (titleText: string, r: ScheduleItem) => (
         <div>
-          <div style={{ fontWeight: 600, color: '#0f172a' }}>{t}</div>
+          <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{titleText}</div>
           <Text type="secondary" style={{ fontSize: 12 }}>
             {r.category}
           </Text>
@@ -146,34 +146,36 @@ export const SchedulePage: React.FC<{ year: number; month: number; lang: Lang }>
       ),
     },
     {
-      title: 'Type',
+      title: t.col_type,
       dataIndex: 'kind',
       key: 'kind',
       width: 90,
       render: (k: string) => (
         <Tag color={k === 'income' ? 'green' : k === 'saving' ? 'purple' : 'red'}>
-          {k.toUpperCase()}
+          {k === 'income' ? t.income : k === 'saving' ? t.saving : t.bill}
         </Tag>
       ),
     },
     {
-      title: 'Amount',
+      title: t.col_amount,
       dataIndex: 'amount_usd',
       key: 'amount_usd',
       width: 95,
       render: (v: number) => <span style={{ fontWeight: 600 }}>{formatUsd(v)}</span>,
     },
     {
-      title: 'Status',
+      title: t.col_status,
       dataIndex: 'status',
       key: 'status',
       width: 100,
       render: (s: string) => (
-        <Tag color={s === 'paid' ? 'green' : 'gold'}>{s.toUpperCase()}</Tag>
+        <Tag color={s === 'paid' ? 'green' : 'gold'}>
+          {s === 'paid' ? t.status_paid : t.status_upcoming}
+        </Tag>
       ),
     },
     {
-      title: 'Actions',
+      title: t.col_actions,
       key: 'actions',
       width: 130,
       render: (_: unknown, record: ScheduleItem) => (
@@ -185,7 +187,7 @@ export const SchedulePage: React.FC<{ year: number; month: number; lang: Lang }>
             icon={record.status === 'paid' ? <UndoOutlined /> : <CheckOutlined />}
             onClick={() => toggleStatus(record)}
           >
-            {record.status === 'paid' ? 'Undo' : 'Paid'}
+            {record.status === 'paid' ? t.btn_undo : t.btn_paid}
           </Button>
           <Popconfirm title="Delete schedule?" onConfirm={() => handleDelete(record.id)}>
             <Button size="small" type="text" danger icon={<DeleteOutlined />} />
@@ -253,7 +255,7 @@ export const SchedulePage: React.FC<{ year: number; month: number; lang: Lang }>
         </Col>
       </Row>
 
-      <Modal title="Add Scheduled Item" open={modalOpen} onOk={handleCreate} onCancel={() => setModalOpen(false)}>
+      <Modal title={t.modal_add_schedule} open={modalOpen} onOk={handleCreate} onCancel={() => setModalOpen(false)} okText={t.btn_save} cancelText={t.btn_cancel}>
         <Form form={form} layout="vertical">
           <Form.Item name="title" label="Title" rules={[{ required: true }]}>
             <Input placeholder="e.g. Room Rent, EDC Electricity" />

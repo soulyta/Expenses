@@ -73,13 +73,17 @@ export const SavingPage: React.FC<{ year: number; lang: Lang }> = ({ year, lang 
 
   const handleSave = async () => {
     const values = await form.validateFields();
-    await api.post('/savings', {
-      ...values,
-      date: values.date.format('YYYY-MM-DD'),
-    });
-    message.success('Saving record added');
-    setModalOpen(false);
-    fetchSavings();
+    try {
+      await api.post('/savings', {
+        ...values,
+        date: values.date.format('YYYY-MM-DD'),
+      });
+      message.success('Saving record added');
+      setModalOpen(false);
+      fetchSavings();
+    } catch {
+      message.error('Failed to save. Make sure the Laravel backend (127.0.0.1:8000) is running.');
+    }
   };
 
   const handleDelete = async (id: number) => {
@@ -89,18 +93,20 @@ export const SavingPage: React.FC<{ year: number; lang: Lang }> = ({ year, lang 
   };
 
   const columns = [
-    { title: 'Date', dataIndex: 'date', key: 'date' },
-    { title: 'Bucket', dataIndex: 'bucket', key: 'bucket', render: (b: string) => <Tag color="purple">{b}</Tag> },
+    { title: t.col_date, dataIndex: 'date', key: 'date' },
+    { title: t.col_bucket, dataIndex: 'bucket', key: 'bucket', render: (b: string) => <Tag color="purple">{b}</Tag> },
     {
-      title: 'Type',
+      title: t.col_type,
       dataIndex: 'type',
       key: 'type',
-      render: (t: string) => (
-        <Tag color={t === 'deposit' ? 'green' : 'volcano'}>{t.toUpperCase()}</Tag>
+      render: (tp: string) => (
+        <Tag color={tp === 'deposit' ? 'green' : 'volcano'}>
+          {tp === 'deposit' ? t.status_deposit : t.status_withdraw}
+        </Tag>
       ),
     },
     {
-      title: 'Amount (USD)',
+      title: t.col_amount_usd,
       dataIndex: 'amount_usd',
       key: 'amount_usd',
       render: (v: number, r: SavingItem) => (
@@ -110,10 +116,27 @@ export const SavingPage: React.FC<{ year: number; lang: Lang }> = ({ year, lang 
         </span>
       ),
     },
-    { title: 'Goal', dataIndex: 'goal_name', key: 'goal_name' },
-    { title: 'Note', dataIndex: 'note', key: 'note' },
+    { title: t.col_goal, dataIndex: 'goal_name', key: 'goal_name' },
+    { title: t.col_note, dataIndex: 'note', key: 'note' },
     {
-      title: 'Action',
+      title: t.col_created,
+      dataIndex: 'created_at',
+      key: 'created_at',
+      width: 125,
+      render: (val?: string) =>
+        val ? (
+          <span
+            style={{ fontSize: 12, color: 'var(--text-muted)' }}
+            title={dayjs(val).format('YYYY-MM-DD HH:mm:ss')}
+          >
+            {dayjs(val).format('DD/MM/YY HH:mm')}
+          </span>
+        ) : (
+          '-'
+        ),
+    },
+    {
+      title: t.col_action,
       key: 'action',
       render: (_: unknown, record: SavingItem) => (
         <Popconfirm title="Delete this record?" onConfirm={() => handleDelete(record.id)}>
@@ -176,10 +199,12 @@ export const SavingPage: React.FC<{ year: number; lang: Lang }> = ({ year, lang 
       </Card>
 
       <Modal
-        title="Add Saving Transaction"
+        title={t.modal_add_saving}
         open={modalOpen}
         onOk={handleSave}
         onCancel={() => setModalOpen(false)}
+        okText={t.btn_save}
+        cancelText={t.btn_cancel}
       >
         <Form form={form} layout="vertical">
           <Form.Item name="date" label="Date" rules={[{ required: true }]}>
